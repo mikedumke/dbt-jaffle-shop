@@ -31,6 +31,8 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   jaffle_shop:
-    +materialized: table
     staging: 
       +static_analysis: strict
+      +materialized: view
+    marts:
+      +materialized: table
